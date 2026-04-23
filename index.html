@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[ nombre del proyecto ]</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral-50:  #FAECE7;
+      --coral-100: #F5C4B3;
+      --coral-400: #D85A30;
+      --coral-600: #993C1D;
+      --coral-900: #4A1B0C;
+      --amber-50:  #FAEEDA;
+      --amber-600: #854F0B;
+      --green-50:  #EAF3DE;
+      --green-600: #3B6D11;
+      --teal-50:   #E1F5EE;
+      --teal-600:  #0F6E56;
+      --blue-50:   #E6F1FB;
+      --blue-600:  #185FA5;
+      --text-primary:   #1a1a1a;
+      --text-secondary: #555;
+      --text-tertiary:  #888;
+      --border:         rgba(0,0,0,0.1);
+      --bg-secondary:   #f7f7f5;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber-600);
+      background: var(--amber-50);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--coral-400);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--coral-400);
+      color: #fff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--coral-600); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 0.5px solid var(--border);
+      padding: 11px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--bg-secondary); }
+
+    .hero-img {
+      background: var(--coral-50);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--coral-600);
+      font-size: 14px;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      margin: 0;
+    }
+    .stat {
+      padding: 1.75rem 2rem;
+      border-right: 0.5px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--coral-400);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* TOPICS */
+    .topics {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      letter-spacing: -0.3px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #fff;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover {
+      border-color: rgba(0,0,0,0.2);
+      transform: translateY(-1px);
+    }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-icon svg { width: 18px; height: 18px; }
+    .card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .card p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* QUOTE */
+    .quote-section {
+      background: var(--coral-50);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .quote-text {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--coral-900);
+      line-height: 1.5;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+      letter-spacing: -0.2px;
+    }
+    .quote-sub {
+      font-size: 14px;
+      color: var(--coral-600);
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-img {
+      background: var(--amber-50);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber-600);
+      font-size: 14px;
+    }
+    .about h2 {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+    }
+    .about p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--coral-100);
+      color: var(--coral-900);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+    footer a { color: var(--text-tertiary); text-decoration: none; }
+    footer a:hover { color: var(--text-primary); }
+
+    @media (max-width: 680px) {
+      .hero, .about { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 0.5px solid var(--border); }
+      nav { flex-direction: column; gap: 1rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">[ nombre ]</a>
+    <ul class="nav-links">
+      <li><a href="index.html">inicio</a></li>
+      <li><a href="guias.html">guías prácticas</a></li>
+      <li><a href="#">preguntas frecuentes</a></li>
+      <li><a href="sobre-nosotros.html">sobre nosotros</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="hero-tag">Hecho por pacientes, para pacientes</span>
+      <h1>Las respuestas que buscabas<br><em>a las 2 de la mañana.</em></h1>
+      <p class="hero-sub">Todo lo que nadie te explica cuando te van a operar, o cuando llevas meses con dudas que da vergüenza preguntar. Sin filtros, sin positivismo forzado.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="guias.html">ver guías prácticas</a>
+        <a class="btn-secondary" href="#">preguntas frecuentes</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      📷 aquí irá una fotografía de alta calidad
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">+60.000</div>
+      <div class="stat-label">ostomizados en España</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3 tipos</div>
+      <div class="stat-label">de ostomía principales</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">ninguno</div>
+      <div class="stat-label">caso es único. estás acompañado.</div>
+    </div>
+  </div>
+
+  <section class="topics">
+    <p class="section-label">contenido</p>
+    <h2 class="section-title">Lo que nadie te contó</h2>
+    <div class="cards">
+      <a class="card" href="guias.html#materiales">
+        <div class="card-icon" style="background:#FAECE7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D85A30" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3>Materiales y accesorios</h3>
+        <p>Los que nadie te enseña en el hospital</p>
+      </a>
+      <a class="card" href="guias.html#alimentacion">
+        <div class="card-icon" style="background:#EAF3DE;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+        </div>
+        <h3>Alimentación</h3>
+        <p>Por qué masticar importa y todo lo demás</p>
+      </a>
+      <a class="card" href="guias.html#cuerpo">
+        <div class="card-icon" style="background:#E1F5EE;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Deporte y movimiento</h3>
+        <p>Qué puedes hacer y cómo adaptarlo</p>
+      </a>
+      <a class="card" href="guias.html#rutina">
+        <div class="card-icon" style="background:#FAEEDA;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Rutina diaria</h3>
+        <p>Al principio parece mucho. Luego es automático.</p>
+      </a>
+      <a class="card" href="guias.html#social">
+        <div class="card-icon" style="background:#E6F1FB;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Vida social e intimidad</h3>
+        <p>Las preguntas que más cuesta hacer en voz alta</p>
+      </a>
+      <a class="card" href="guias.html#alertas">
+        <div class="card-icon" style="background:#FCEBEB;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+        </div>
+        <h3>Señales de alerta</h3>
+        <p>Lo que no debes ignorar, sin alarmismos</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <p class="quote-text">"No pasa nada por que te cueste al principio. No pasa nada por tener días malos. Lo que importa es que no estás solo."</p>
+    <p class="quote-sub">Dos pacientes que pasaron por lo mismo</p>
+  </section>
+
+  <section class="about">
+    <div class="about-img">
+      📷 aquí iréis vosotros
+    </div>
+    <div>
+      <h2>Somos pacientes, no médicos</h2>
+      <p>Somos dos personas jóvenes que llevan tiempo con ostomía. Uno estudia Ingeniería Biomédica y sabe lo que es buscar respuestas técnicas que no llegan. La otra estudia enfermería y sabe lo que falta en la consulta.</p>
+      <p>Aquí no encontrarás consejos médicos. Encontrarás lo que nosotros habríamos necesitado saber.</p>
+      <div class="tag-row">
+        <span class="tag">experiencia real</span>
+        <span class="tag">sin tabúes</span>
+        <span class="tag">optimismo realista</span>
+        <span class="tag">fuentes fiables</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>[ nombre del proyecto ] — hecho con experiencia propia</span>
+    <span><a href="#">contacto</a> · <a href="#">aviso legal</a></span>
+  </footer>
+
+</body>
+</html>
